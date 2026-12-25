@@ -1,41 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Runs one example, or all of them: ./run-examples.sh [oop.PhoneExample]
+set -euo pipefail
+cd "$(dirname "$0")"
 
-# Script to run all Java examples
-echo "Java Examples Runner"
-echo "===================="
-
-# List of all example classes
-EXAMPLES=(
-    "oop.ConstructorExample"
-    "oop.RectangleExample" 
-    "oop.PhoneExample"
-    "oop.InheritanceExample"
-    "collections.CollectionsExample"
-    "modern.ModernJavaFeatures"
-    "advanced.ExceptionHandlingExample"
-    "advanced.FileIOExample"
-    "basic.EnumExample"
-)
-
-# Build the project first
-echo "Building project..."
-mvn clean compile
-
-if [ $? -ne 0 ]; then
-    echo "Build failed! Exiting."
-    exit 1
+mvn -q compile
+if [ $# -gt 0 ]; then
+  examples=("$1")
+else
+  mapfile -t examples < <(cd src/main/java && find . -name '*.java' | sort | sed 's|^\./||; s|\.java$||; s|/|.|g')
 fi
-
-echo -e "\nRunning examples...\n"
-
-# Run each example
-for example in "${EXAMPLES[@]}"; do
-    echo "=========================================="
-    echo "Running: $example"
-    echo "=========================================="
-    mvn exec:java -Dexec.mainClass="$example" -q
-    echo -e "\nPress Enter to continue to next example..."
-    read
+for example in "${examples[@]}"; do
+  echo "== $example"
+  java -cp target/classes "$example"
 done
-
-echo "All examples completed!"
