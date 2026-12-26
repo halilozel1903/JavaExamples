@@ -19,6 +19,8 @@ Ten programs that show Java from classes and constructors to pattern matching an
 
 The [legacy](legacy) folder has the first versions from 2017, with comments in Turkish.
 
+<img src="docs/screenshots/output.png" width="580" alt="Terminal with the output of ./run-examples.sh modern.PatternMatchingExample">
+
 ## Run
 
 You need JDK 21 or newer and Maven.
